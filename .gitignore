@@ -1,0 +1,14 @@
+# Python virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Local raw downloads (reproducible via script)
+data/raw/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db

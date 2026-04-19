@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>India Electoral Atlas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="app-shell">
+      <aside class="panel" aria-label="Map controls and constituency details">
+        <header class="panel-head">
+          <p class="eyebrow">India Election Boundaries</p>
+          <h1>Electoral Atlas</h1>
+          <p class="subhead">
+            Interactive drill-down: State to Lok Sabha constituency to Assembly constituencies.
+          </p>
+        </header>
+
+        <section class="panel-actions">
+          <button id="resetViewBtn" class="btn btn-solid" type="button">Reset India View</button>
+          <button id="clearSelectionBtn" class="btn btn-ghost" type="button">Clear Selection</button>
+        </section>
+
+        <section class="crumbs" id="crumbs" aria-live="polite">
+          <span class="crumb active">India</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb" id="crumbState">No state selected</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb" id="crumbPc">No Lok Sabha selected</span>
+        </section>
+
+        <section class="meta-grid" aria-label="Dataset summary">
+          <div class="meta-card">
+            <p class="meta-label">States/UT</p>
+            <p class="meta-value" id="countStates">-</p>
+          </div>
+          <div class="meta-card">
+            <p class="meta-label">Lok Sabha</p>
+            <p class="meta-value" id="countPc">-</p>
+          </div>
+          <div class="meta-card">
+            <p class="meta-label">Assembly</p>
+            <p class="meta-value" id="countAc">-</p>
+          </div>
+        </section>
+
+        <section class="list-section">
+          <div class="list-head">
+            <h2>States and UTs</h2>
+            <span id="stateListHint">Click a state on map or list</span>
+          </div>
+          <ul id="stateList" class="item-list"></ul>
+        </section>
+
+        <section class="list-section">
+          <div class="list-head">
+            <h2>Lok Sabha in Selection</h2>
+            <span id="pcListHint">Select a state first</span>
+          </div>
+          <ul id="pcList" class="item-list"></ul>
+        </section>
+
+        <section class="list-section">
+          <div class="list-head">
+            <h2>Assembly in Lok Sabha</h2>
+            <span id="acListHint">Select a Lok Sabha constituency</span>
+          </div>
+          <ul id="acList" class="item-list"></ul>
+        </section>
+
+        <footer class="source-note" id="sourceNote">
+          Loading source metadata...
+        </footer>
+      </aside>
+
+      <section class="map-wrap" aria-label="Interactive electoral map">
+        <div id="map" role="application" aria-label="India electoral map"></div>
+      </section>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
